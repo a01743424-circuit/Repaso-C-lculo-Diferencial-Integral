@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mr. Integralis - Tutor Académico interactivo de Cálculo Diferencial e Integral para estudiantes de primer año de Ingeniería." />
+  <title>Mr. Integralis | Tutor Académico de Cálculo Diferencial e Integral</title>
+
+  <!-- Tipografía profesional (con respaldo del sistema si se abre sin conexión) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX para renderizado matemático de alta precisión -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       BARRA DE NAVEGACIÓN PRINCIPAL (DESKTOP + MÓVIL)
+       ========================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#inicio" class="brand" data-nav="inicio" aria-label="Inicio - Mr. Integralis">
+        <!-- Logotipo SVG de Mr. Integralis -->
+        <svg class="brand-logo" viewBox="0 0 64 64" width="42" height="42" role="img" aria-label="Logotipo Mr. Integralis">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#0d9488" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#0f172a" stroke="url(#logoGrad)" stroke-width="3" />
+          <!-- Cuadrícula sutil de ingeniería -->
+          <path d="M16 12v40M32 12v40M48 12v40M12 20h40M12 32h40M12 44h40" stroke="#1e293b" stroke-width="1" />
+          <!-- Símbolo integral estilizado -->
+          <path d="M38 14c-4.5 0-6.5 3.5-7.4 10.5l-2.2 17C27.5 48.2 25.5 50 22 50c-1.8 0-3-.8-3.6-1.6" fill="none" stroke="url(#logoGrad)" stroke-width="4.2" stroke-linecap="round" />
+          <circle cx="39.5" cy="14" r="2.6" fill="#38bdf8" />
+          <circle cx="19" cy="48.5" r="2.6" fill="#2dd4bf" />
+          <!-- Notación dx -->
+          <text x="38" y="47" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">dx</text>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Mr. Integralis</span>
+          <span class="brand-sub">Tutor Académico · Ingeniería</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link active" data-nav="inicio">Inicio</a>
+        <a href="#diagnostico" class="nav-link" data-nav="diagnostico">Diagnóstico</a>
+
+        <!-- Menú desplegable: Cálculo Diferencial -->
+        <div class="nav-dropdown" data-dropdown>
+          <button class="nav-link dropdown-trigger" type="button" aria-expanded="false">
+            Cálculo Diferencial <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu" id="dropdownDiferencial">
+            <a href="#diferencial" class="dropdown-header-link" data-nav="diferencial">Ver ruta de Cálculo Diferencial →</a>
+            <div class="dropdown-divider"></div>
+            <!-- Temas generados dinámicamente desde script.js -->
+          </div>
+        </div>
+
+        <!-- Menú desplegable: Cálculo Integral -->
+        <div class="nav-dropdown" data-dropdown>
+          <button class="nav-link dropdown-trigger" type="button" aria-expanded="false">
+            Cálculo Integral <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="dropdown-menu" id="dropdownIntegral">
+            <a href="#integral" class="dropdown-header-link" data-nav="integral">Ver ruta de Cálculo Integral →</a>
+            <div class="dropdown-divider"></div>
+            <!-- Temas generados dinámicamente desde script.js -->
+          </div>
+        </div>
+
+        <a href="#progreso" class="nav-link nav-link-highlight" data-nav="progreso">
+          Mi Progreso <span class="nav-badge" id="navApprovedBadge">0/10</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       CONTENIDO PRINCIPAL (SPA CON VISTAS NAVEGABLES)
+       ========================================================= -->
+  <main class="main-content">
+
+    <!-- ==================== VISTA 1: INICIO ==================== -->
+    <section id="view-inicio" class="view active" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="pill-tag">Ingeniería · Primer Año · Regla de Dominio 80%</div>
+            <h1 id="hero-title">Domina el Cálculo Diferencial e Integral con <span class="text-gradient">Mr. Integralis</span></h1>
+            <p class="hero-desc">
+              Soy <strong>Mr. Integralis</strong>, tu Tutor Académico especializado en matemáticas para ingeniería.
+              Evalúa tus bases con un examen diagnóstico configurable, practica paso a paso demostrando tu procedimiento
+              y avanza de tema únicamente cuando demuestres un dominio mínimo del <strong>80%</strong>. Si bajas de esa meta,
+              detecto tus áreas débiles y te asigno ejercicios de reforzamiento dirigidos.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" data-nav="diagnostico">
+                Iniciar Examen Diagnóstico
+              </button>
+              <button class="btn btn-secondary btn-lg" data-nav="progreso">
+                Ver Mi Progreso
+              </button>
+            </div>
+            <div class="hero-stats-inline">
+              <div class="mini-stat">
+                <strong>7</strong>
+                <span>Áreas Diagnósticas</span>
+              </div>
+              <div class="mini-stat">
+                <strong>9</strong>
+                <span>Temas de Cálculo</span>
+              </div>
+              <div class="mini-stat">
+                <strong>≥ 80%</strong>
+                <span>Criterio de Avance</span>
+              </div>
+              <div class="mini-stat">
+                <strong>100%</strong>
+                <span>Guardado Local</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta de Agente Mr. Integralis -->
+          <div class="hero-card">
+            <div class="agent-header">
+              <svg class="agent-avatar" viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">
+                <defs>
+                  <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0284c7" />
+                    <stop offset="100%" stop-color="#0d9488" />
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="60" height="60" rx="16" fill="#0f172a" stroke="url(#avatarGrad)" stroke-width="3" />
+                <path d="M38 14c-4.5 0-6.5 3.5-7.4 10.5l-2.2 17C27.5 48.2 25.5 50 22 50c-1.8 0-3-.8-3.6-1.6" fill="none" stroke="url(#avatarGrad)" stroke-width="4.2" stroke-linecap="round" />
+                <circle cx="39.5" cy="14" r="2.6" fill="#38bdf8" />
+                <circle cx="19" cy="48.5" r="2.6" fill="#2dd4bf" />
+                <text x="38" y="47" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">dx</text>
+              </svg>
+              <div>
+                <h2 class="agent-title">Mr. Integralis</h2>
+                <span class="agent-status"><span class="status-dot"></span> Tutor Académico Activo</span>
+              </div>
+            </div>
+            <p class="agent-quote">
+              “En ingeniería no basta con adivinar el inciso correcto: el rigor está en el procedimiento.
+              Demuestra cada paso, consolida tus bases de álgebra y supera el 80% para desbloquear el siguiente nivel.”
+            </p>
+            <div class="agent-rules">
+              <div class="rule-item">
+                <span class="rule-icon">1</span>
+                <div>
+                  <strong>Diagnóstico personalizable</strong>
+                  <p>Elige 10, 15, 20, 25 o 30 preguntas sobre 7 fundamentos clave.</p>
+                </div>
+              </div>
+              <div class="rule-item">
+                <span class="rule-icon">2</span>
+                <div>
+                  <strong>Procedimiento obligatorio</strong>
+                  <p>Cada reactivo solicita tu desarrollo escrito antes de entregar.</p>
+                </div>
+              </div>
+              <div class="rule-item">
+                <span class="rule-icon">3</span>
+                <div>
+                  <strong>Regla estricta del 80%</strong>
+                  <p>≥ 80% desbloquea el siguiente tema; &lt; 80% activa ejercicios de reforzamiento.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accesos rápidos a las ramas de Cálculo -->
+      <div class="container section-block">
+        <div class="section-header">
+          <h2>Rutas de Aprendizaje en Cálculo</h2>
+          <p>Explora los módulos temáticos diseñados para primer año de Ingeniería. Aprueba cada evaluación con 80% o más para desbloquear el siguiente bloque.</p>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="feature-card">
+            <div class="feature-icon icon-blue">∑</div>
+            <h3>Examen Diagnóstico</h3>
+            <p>Evalúa Álgebra y Factorización, Leyes de Exponentes, Logaritmos, Radicales, Funciones, Derivación e Integración.</p>
+            <ul class="mini-list">
+              <li>10, 15, 20, 25 o 30 preguntas</li>
+              <li>Calificación y solución paso a paso</li>
+              <li>Desbloquea las rutas de Cálculo</li>
+            </ul>
+            <button class="btn btn-primary btn-block" data-nav="diagnostico">Configurar Diagnóstico</button>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-teal">d/dx</div>
+            <h3>Cálculo Diferencial</h3>
+            <p>Domina las reglas de derivación, derivadas trascendentes e inversas, regla de la cadena y problemas de optimización.</p>
+            <ul class="mini-list">
+              <li>Reglas básicas (potencia, producto, cociente)</li>
+              <li>Trigonométricas, exponenciales y logaritmos</li>
+              <li>Regla de la cadena y optimización</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-nav="diferencial">Ir a Cálculo Diferencial</button>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-indigo">∫</div>
+            <h3>Cálculo Integral</h3>
+            <p>Construye dominio técnico en integrales inmediatas, cambio de variable, partes, potencias y sustitución trigonométrica.</p>
+            <ul class="mini-list">
+              <li>Polinomios, exponenciales y logaritmos</li>
+              <li>Integración por partes y potencias trig.</li>
+              <li>Sustitución trigonométrica paso a paso</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-nav="integral">Ir a Cálculo Integral</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2: CONFIGURACIÓN DIAGNÓSTICO ==================== -->
+    <section id="view-diagnostico" class="view" aria-labelledby="diag-title">
+      <div class="container section-block">
+        <div class="breadcrumb">
+          <a href="#inicio" data-nav="inicio">Inicio</a> / <span>Examen Diagnóstico</span>
+        </div>
+
+        <div class="config-layout">
+          <div class="config-main card">
+            <div class="pill-tag">Evaluación Inicial de Ingeniería</div>
+            <h1 id="diag-title">Examen Diagnóstico de Cálculo</h1>
+            <p class="muted">
+              Selecciona cuántas preguntas deseas responder. El sistema distribuirá proporcionalmente los reactivos
+              entre las 7 áreas fundamentales para identificar con precisión tu nivel actual.
+            </p>
+
+            <div class="form-group">
+              <label class="form-label">1. Elige la cantidad de preguntas del examen:</label>
+              <div class="count-selector" id="diagnosticCountSelector" role="radiogroup" aria-label="Cantidad de preguntas">
+                <button type="button" class="count-option active" data-count="10">
+                  <strong>10</strong><span>Rápido (~12 min)</span>
+                </button>
+                <button type="button" class="count-option" data-count="15">
+                  <strong>15</strong><span>Estándar (~18 min)</span>
+                </button>
+                <button type="button" class="count-option" data-count="20">
+                  <strong>20</strong><span>Intermedio (~25 min)</span>
+                </button>
+                <button type="button" class="count-option" data-count="25">
+                  <strong>25</strong><span>Extendido (~32 min)</span>
+                </button>
+                <button type="button" class="count-option" data-count="30">
+                  <strong>30</strong><span>Completo (~40 min)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="info-banner">
+              <strong>Reglas de este examen:</strong>
+              <ul>
+                <li>Cada pregunta tiene 4 opciones (A, B, C, D) con distractores frecuentes de ingeniería y una sola respuesta correcta.</li>
+                <li><strong>Procedimiento obligatorio:</strong> deberás escribir tu desarrollo en el cuadro correspondiente en cada reactivo.</li>
+                <li>Con <strong>80% o más</strong> apruebas el diagnóstico y desbloqueas el inicio de Cálculo Diferencial e Integral. Con menos de 80%, recibirás ejercicios de reforzamiento antes de reintentarlo.</li>
+              </ul>
+            </div>
+
+            <div class="config-actions" id="diagnosticActionArea">
+              <button type="button" class="btn btn-primary btn-lg" id="btnStartDiagnostic">
+                Comenzar Examen Diagnóstico (10 preguntas)
+              </button>
+            </div>
+          </div>
+
+          <aside class="config-side card">
+            <h3>7 Áreas Evaluadas</h3>
+            <p class="muted small">Todas las modalidades (10 a 30 preguntas) incluyen reactivos de cada una de estas áreas:</p>
+            <ol class="topics-checklist">
+              <li>Álgebra y Factorización</li>
+              <li>Leyes de los Exponentes</li>
+              <li>Propiedades de los Logaritmos</li>
+              <li>Radicales</li>
+              <li>Funciones y Gráficas</li>
+              <li>Fundamentos de la Derivación</li>
+              <li>Fundamentos de la Integración</li>
+            </ol>
+            <div class="side-status-box" id="diagnosticStatusBox">
+              <!-- Estado actual del diagnóstico (completado / pendiente / refuerzo) -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 3: CÁLCULO DIFERENCIAL ==================== -->
+    <section id="view-diferencial" class="view" aria-labelledby="diff-title">
+      <div class="container section-block">
+        <div class="breadcrumb">
+          <a href="#inicio" data-nav="inicio">Inicio</a> / <span>Cálculo Diferencial</span>
+        </div>
+        <div class="branch-header">
+          <div>
+            <div class="pill-tag">Módulo 1 · Derivación y Optimización</div>
+            <h1 id="diff-title">Cálculo Diferencial</h1>
+            <p class="muted">
+              Aprueba cada cuestionario con un mínimo de <strong>80%</strong> para desbloquear el siguiente tema.
+              Si obtienes menos del 80%, completa los ejercicios de reforzamiento asignados para habilitar un nuevo intento.
+            </p>
+          </div>
+          <div class="branch-progress-card">
+            <span class="small muted">Progreso de la rama</span>
+            <strong id="diffProgressText">0 / 4 temas aprobados</strong>
+            <div class="progress-track"><div class="progress-fill" id="diffProgressBar" style="width: 0%"></div></div>
+          </div>
+        </div>
+
+        <div class="topics-grid" id="diferencialTopicsList">
+          <!-- Tarjetas de temas de Cálculo Diferencial inyectadas desde script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 4: CÁLCULO INTEGRAL ==================== -->
+    <section id="view-integral" class="view" aria-labelledby="int-title">
+      <div class="container section-block">
+        <div class="breadcrumb">
+          <a href="#inicio" data-nav="inicio">Inicio</a> / <span>Cálculo Integral</span>
+        </div>
+        <div class="branch-header">
+          <div>
+            <div class="pill-tag">Módulo 2 · Antiderivadas y Técnicas de Integración</div>
+            <h1 id="int-title">Cálculo Integral</h1>
+            <p class="muted">
+              Desde integrales inmediatas hasta sustitución trigonométrica. Demuestra tu procedimiento y supera el <strong>80%</strong>
+              en cada bloque para avanzar de forma ordenada.
+            </p>
+          </div>
+          <div class="branch-progress-card">
+            <span class="small muted">Progreso de la rama</span>
+            <strong id="intProgressText">0 / 5 temas aprobados</strong>
+            <div class="progress-track"><div class="progress-fill" id="intProgressBar" style="width: 0%"></div></div>
+          </div>
+        </div>
+
+        <div class="topics-grid" id="integralTopicsList">
+          <!-- Tarjetas de temas de Cálculo Integral inyectadas desde script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 5: EXAMEN / CUESTIONARIO ACTIVO ==================== -->
+    <section id="view-quiz" class="view" aria-labelledby="quiz-title">
+      <div class="container section-block">
+        <!-- Cabecera fija de estado del examen -->
+        <div class="quiz-topbar card">
+          <div class="quiz-meta">
+            <span class="quiz-branch-tag" id="quizCategoryBadge">Examen</span>
+            <h1 id="quiz-title" class="quiz-title">Título del Cuestionario</h1>
+          </div>
+          <div class="quiz-indicators">
+            <div class="indicator-box">
+              <span class="indicator-label">Avance</span>
+              <strong id="quizProgressCounter">0 / 10</strong>
+            </div>
+            <div class="indicator-box">
+              <span class="indicator-label">Tiempo</span>
+              <strong id="quizTimer">00:00</strong>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnCancelQuiz">Salir</button>
+          </div>
+          <div class="quiz-progress-wrapper">
+            <div class="progress-track">
+              <div class="progress-fill" id="quizProgressBar" style="width: 0%"></div>
+            </div>
+            <div class="quiz-progress-legend">
+              <span id="quizProgressHint">Completa la opción y el procedimiento en cada pregunta.</span>
+              <span id="quizPercentText">0% completado</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navegador de preguntas -->
+        <div class="question-navigator card" id="questionNavigator" aria-label="Navegador de preguntas">
+          <!-- Botones numerados dinámicos -->
+        </div>
+
+        <!-- Contenedor de la pregunta actual -->
+        <div class="question-card card" id="questionContainer">
+          <!-- Renderizado dinámico de la pregunta -->
+        </div>
+
+        <!-- Controles inferiores y entrega -->
+        <div class="quiz-footer">
+          <button type="button" class="btn btn-secondary" id="btnPrevQuestion">← Anterior</button>
+          <div class="quiz-footer-right">
+            <button type="button" class="btn btn-secondary" id="btnNextQuestion">Siguiente →</button>
+            <button type="button" class="btn btn-success btn-lg" id="btnSubmitQuiz">
+              Entregar Examen
+            </button>
+          </div>
+        </div>
+        <p class="validation-alert hidden" id="quizValidationAlert" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 6: RESULTADOS Y REFORZAMIENTO ==================== -->
+    <section id="view-results" class="view" aria-labelledby="results-title">
+      <div class="container section-block">
+        <!-- Resumen del resultado -->
+        <div class="results-hero card" id="resultsHero">
+          <!-- Inyectado dinámicamente: Calificación, Aprobado/Refuerzo, botones de acción -->
+        </div>
+
+        <!-- Módulo de reforzamiento (solo visible si calificación < 80%) -->
+        <section id="reinforcementSection" class="reinforcement-panel card hidden" aria-labelledby="reinf-title">
+          <!-- Ejercicios interactivos de reforzamiento dirigidos a los subtemas fallados -->
+        </section>
+
+        <!-- Revisión detallada de cada pregunta y su procedimiento -->
+        <section class="review-section">
+          <div class="review-header">
+            <h2>Revisión Detallada: Respuestas y Procedimientos</h2>
+            <div class="review-filters" role="group" aria-label="Filtrar preguntas">
+              <button type="button" class="btn btn-sm btn-secondary active" data-filter="all">Todas</button>
+              <button type="button" class="btn btn-sm btn-outline" data-filter="incorrect">Solo Incorrectas</button>
+              <button type="button" class="btn btn-sm btn-outline" data-filter="correct">Solo Correctas</button>
+            </div>
+          </div>
+          <div id="reviewList" class="review-list">
+            <!-- Tarjetas de revisión por pregunta -->
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 7: PROGRESO Y RESULTADOS DEL ESTUDIANTE ==================== -->
+    <section id="view-progreso" class="view" aria-labelledby="prog-title">
+      <div class="container section-block">
+        <div class="breadcrumb">
+          <a href="#inicio" data-nav="inicio">Inicio</a> / <span>Mi Progreso y Resultados</span>
+        </div>
+
+        <div class="progress-header-row">
+          <div>
+            <h1 id="prog-title">Panel de Progreso Académico</h1>
+            <p class="muted">Tus calificaciones, temas aprobados y módulos pendientes de refuerzo se guardan automáticamente en este navegador.</p>
+          </div>
+          <div class="student-profile-box">
+            <label for="studentNameInput" class="small muted">Nombre del estudiante:</label>
+            <div class="inline-input-group">
+              <input type="text" id="studentNameInput" placeholder="Ej. Ana López · Ing. Industrial" maxlength="60" />
+              <button type="button" class="btn btn-secondary btn-sm" id="btnSaveStudentName">Guardar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid" id="progressKpis">
+          <!-- 4 tarjetas KPI -->
+        </div>
+
+        <!-- Barras de progreso por bloque -->
+        <div class="card section-gap">
+          <h3>Avance por Bloque Temático</h3>
+          <div class="branch-bars" id="branchBarsContainer"></div>
+        </div>
+
+        <!-- Dos columnas: Temas Aprobados vs Temas que Ocupan Refuerzo -->
+        <div class="two-col-grid section-gap">
+          <div class="card">
+            <div class="col-card-header">
+              <h3>Temas Aprobados (≥ 80%)</h3>
+              <span class="badge badge-success" id="approvedCountBadge">0</span>
+            </div>
+            <div id="approvedTopicsList" class="status-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="col-card-header">
+              <h3>Temas que Ocupan Refuerzo (&lt; 80%)</h3>
+              <span class="badge badge-warning" id="needsHelpCountBadge">0</span>
+            </div>
+            <div id="needsHelpTopicsList" class="status-list"></div>
+          </div>
+        </div>
+
+        <!-- Historial completo de intentos -->
+        <div class="card section-gap">
+          <div class="table-header-row">
+            <div>
+              <h3>Historial de Exámenes y Cuestionarios</h3>
+              <p class="muted small">Registro cronológico guardado en <code>localStorage</code> de tu dispositivo.</p>
+            </div>
+            <div class="table-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="btnPrintReport">Imprimir / PDF</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" id="btnResetProgress">Reiniciar Progreso</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Evaluación / Tema</th>
+                  <th>Aciertos</th>
+                  <th>Calificación</th>
+                  <th>Estado</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <!-- Filas dinámicas -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       PIE DE PÁGINA
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Mr. Integralis</strong> · Tutor Académico de Cálculo Diferencial e Integral
+        <p class="muted small">Plataforma educativa de acceso libre para estudiantes de primer año de Ingeniería. Diseñada en HTML5, CSS3 y JavaScript para GitHub Pages.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio" data-nav="inicio">Inicio</a>
+        <a href="#diagnostico" data-nav="diagnostico">Diagnóstico</a>
+        <a href="#diferencial" data-nav="diferencial">Diferencial</a>
+        <a href="#integral" data-nav="integral">Integral</a>
+        <a href="#progreso" data-nav="progreso">Progreso</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast de notificación -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
